@@ -1,0 +1,22 @@
+experiment_name: EMPLOYEE_ATTRITION_DVC_RUNS
+test_size: 0.3
+random_state: 42
+cv_folds: 5
+n_trials: 15
+svm_n_trials: 5
+
+selection:
+  max_accuracy_gap_pct: 5.0
+  accuracy_tolerance_pct: 1.0
+  gap_penalty_in_search: true
+  gap_penalty_weight: 1.0
+  fallback_if_none_eligible: smallest_gap
+  weights:
+    model_size_mb: 0.3
+    training_time_seconds: 0.3
+    prediction_time_ms: 0.4
+
+measurement:
+  training_time_repeats: 1
+  prediction_n_samples: 100
+  prediction_repeats: 3

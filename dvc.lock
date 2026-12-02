@@ -1,0 +1,190 @@
+schema: '2.0'
+stages:
+  data_ingestion:
+    cmd: python src/data_ingestion.py
+    deps:
+    - path: data/raw/Employee Attrition (1).csv
+      hash: md5
+      md5: 2225663618aa21d55b2bf1d8be9dd36a
+      size: 7640348
+    - path: src/data_ingestion.py
+      hash: md5
+      md5: fd2374b54ee20c81e73b839a97479a62
+      size: 1422
+    outs:
+    - path: data/ingested/employee_attrition.csv
+      hash: md5
+      md5: 769d395c9d1927c93f1e76b0fcf00e86
+      size: 7351240
+  data_preprocessing:
+    cmd: python src/data_preprocessing.py
+    deps:
+    - path: data/ingested/employee_attrition.csv
+      hash: md5
+      md5: 769d395c9d1927c93f1e76b0fcf00e86
+      size: 7351240
+    - path: src/data_preprocessing.py
+      hash: md5
+      md5: 99f1efce507aa7533489bc90e9c30b45
+      size: 1864
+    params:
+      params.yaml:
+        random_state: 42
+        test_size: 0.3
+    outs:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: 65f1f5929f47ff3035b17db4053b41c4
+      size: 2134720
+    - path: data/processed/train.csv
+      hash: md5
+      md5: 73bad4b8a6a6ee9f52af2d15a2b16a0d
+      size: 4975564
+  feature_engineering:
+    cmd: python src/feature_engineering.py
+    deps:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: 65f1f5929f47ff3035b17db4053b41c4
+      size: 2134720
+    - path: data/processed/train.csv
+      hash: md5
+      md5: 73bad4b8a6a6ee9f52af2d15a2b16a0d
+      size: 4975564
+    - path: src/feature_engineering.py
+      hash: md5
+      md5: 515d251498bfd66e6aaa259cb1b69946
+      size: 1468
+    outs:
+    - path: data/processed/X_test.csv
+      hash: md5
+      md5: 3093e3c90bddedc447d54d40aaa44806
+      size: 2098950
+    - path: data/processed/X_train.csv
+      hash: md5
+      md5: 20db9d56fd3df46c42a17befc8f7195a
+      size: 4892118
+    - path: data/processed/y_test.csv
+      hash: md5
+      md5: d33727560cd4a4e3812c9308f08c0450
+      size: 53651
+    - path: data/processed/y_train.csv
+      hash: md5
+      md5: 53a8226da1214543ca983fc9cbc6cf70
+      size: 125165
+  model_building:
+    cmd: python src/model_building.py
+    deps:
+    - path: data/processed/X_train.csv
+      hash: md5
+      md5: 20db9d56fd3df46c42a17befc8f7195a
+      size: 4892118
+    - path: data/processed/y_train.csv
+      hash: md5
+      md5: 53a8226da1214543ca983fc9cbc6cf70
+      size: 125165
+    - path: src/model_building.py
+      hash: md5
+      md5: dc52fbcb902d9a5656527102e0706a30
+      size: 22707
+    params:
+      params.yaml:
+        cv_folds: 5
+        experiment_name: EMPLOYEE_ATTRITION_DVC_RUNS
+        measurement:
+          training_time_repeats: 1
+          prediction_n_samples: 100
+          prediction_repeats: 3
+        n_trials: 15
+        random_state: 42
+        selection:
+          max_accuracy_gap_pct: 5.0
+          accuracy_tolerance_pct: 1.0
+          gap_penalty_in_search: true
+          gap_penalty_weight: 1.0
+          fallback_if_none_eligible: smallest_gap
+          weights:
+            model_size_mb: 0.3
+            training_time_seconds: 0.3
+            prediction_time_ms: 0.4
+        svm_n_trials: 5
+    outs:
+    - path: models/DecisionTree.pkl
+      hash: md5
+      md5: 9f772ad7ecccfdd158caef5117bf40f4
+      size: 81172
+    - path: models/GaussianNB.pkl
+      hash: md5
+      md5: 69d6ce5b8739599157a318a98f0a9e07
+      size: 10482
+    - path: models/GradientBoosting.pkl
+      hash: md5
+      md5: 175fabc8e93c938f9eef0bcd84682256
+      size: 481231
+    - path: models/KNN.pkl
+      hash: md5
+      md5: e3ed4081771beb7df888e7207044cb32
+      size: 19032111
+    - path: models/LogisticRegression.pkl
+      hash: md5
+      md5: b3850b11bb8746689f7f0c255dd43679
+      size: 9210
+    - path: models/RandomForest.pkl
+      hash: md5
+      md5: 9c2851fa17eb92da6c9633099f55538b
+      size: 71553755
+    - path: models/SVM.pkl
+      hash: md5
+      md5: 576fe30b394c016e91d89709b0805dfa
+      size: 11015126
+    - path: models/model.pkl
+      hash: md5
+      md5: b3850b11bb8746689f7f0c255dd43679
+      size: 9210
+    - path: reports/model_comparison.csv
+      hash: md5
+      md5: b84a7a3f611d56971177ba15e3fbd8b7
+      size: 667
+    - path: reports/model_comparison.md
+      hash: md5
+      md5: 0f5e6ab63adf37d6db9e5ada54955991
+      size: 925
+    - path: reports/model_selection.json
+      hash: md5
+      md5: 6998955e28d3f2421bd49f78f21d548b
+      size: 6580
+  model_evaluation:
+    cmd: python src/model_evaluation.py
+    deps:
+    - path: data/processed/X_test.csv
+      hash: md5
+      md5: 3093e3c90bddedc447d54d40aaa44806
+      size: 2098950
+    - path: data/processed/y_test.csv
+      hash: md5
+      md5: d33727560cd4a4e3812c9308f08c0450
+      size: 53651
+    - path: models/model.pkl
+      hash: md5
+      md5: b3850b11bb8746689f7f0c255dd43679
+      size: 9210
+    - path: reports/model_selection.json
+      hash: md5
+      md5: 6998955e28d3f2421bd49f78f21d548b
+      size: 6580
+    - path: src/model_evaluation.py
+      hash: md5
+      md5: a6f9be7a486892f6fa8506d30dc8b65d
+      size: 6395
+    params:
+      params.yaml:
+        experiment_name: EMPLOYEE_ATTRITION_DVC_RUNS
+    outs:
+    - path: reports/evaluation_details.json
+      hash: md5
+      md5: 593ac63342479e428d74a51060341ed6
+      size: 6723
+    - path: reports/metrics.json
+      hash: md5
+      md5: ad773268451c587450ce147cef6c16d7
+      size: 602

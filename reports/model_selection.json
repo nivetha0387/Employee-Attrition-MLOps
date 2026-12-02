@@ -1,0 +1,170 @@
+{
+    "LogisticRegression": {
+        "best_params": {
+            "scaler_type": "minmax",
+            "C": 0.06789053271698488
+        },
+        "model_size_mb": 0.008783340454101562,
+        "training_time_seconds": 0.5107700999942608,
+        "prediction_time_ms": 8.459344999864697,
+        "training_accuracy_pct": 75.2265209262189,
+        "validation_accuracy_pct": 75.15460713702498,
+        "accuracy_gap_pct": 0.07191378919391411,
+        "search_time_seconds": 50.392502307891846,
+        "model_path": "models/LogisticRegression.pkl",
+        "eligible": true,
+        "selection_cost": 0.0,
+        "status": "champion",
+        "finalist_rank": 1
+    },
+    "KNN": {
+        "best_params": {
+            "scaler_type": "minmax",
+            "n_neighbors": 19,
+            "weights": "uniform",
+            "p": 1
+        },
+        "model_size_mb": 18.15043544769287,
+        "training_time_seconds": 0.8319477000040933,
+        "prediction_time_ms": 17.89234099967871,
+        "training_accuracy_pct": 75.31521165923583,
+        "validation_accuracy_pct": 71.52068882933764,
+        "accuracy_gap_pct": 3.7945228298981846,
+        "search_time_seconds": 2705.1065356731415,
+        "model_path": "models/KNN.pkl",
+        "eligible": true,
+        "status": "eligible_but_below_accuracy_tolerance"
+    },
+    "DecisionTree": {
+        "best_params": {
+            "scaler_type": "minmax",
+            "criterion": "log_loss",
+            "max_depth": 10,
+            "min_samples_split": 19,
+            "min_samples_leaf": 17,
+            "max_features": null
+        },
+        "model_size_mb": 0.07741165161132812,
+        "training_time_seconds": 1.5593668000074103,
+        "prediction_time_ms": 16.091423999750987,
+        "training_accuracy_pct": 75.69873915336306,
+        "validation_accuracy_pct": 72.77433392988007,
+        "accuracy_gap_pct": 2.9244052234829923,
+        "search_time_seconds": 111.96947050094604,
+        "model_path": "models/DecisionTree.pkl",
+        "eligible": true,
+        "status": "eligible_but_below_accuracy_tolerance"
+    },
+    "GaussianNB": {
+        "best_params": {
+            "scaler_type": "minmax",
+            "var_smoothing": 8.47180141881997e-09
+        },
+        "model_size_mb": 0.009996414184570312,
+        "training_time_seconds": 0.7504695000243373,
+        "prediction_time_ms": 18.044224999612197,
+        "training_accuracy_pct": 72.28534445563066,
+        "validation_accuracy_pct": 72.22540721411293,
+        "accuracy_gap_pct": 0.059937241517729944,
+        "search_time_seconds": 95.17006182670593,
+        "model_path": "models/GaussianNB.pkl",
+        "eligible": true,
+        "status": "eligible_but_below_accuracy_tolerance"
+    },
+    "RandomForest": {
+        "best_params": {
+            "scaler_type": "minmax",
+            "n_estimators": 400,
+            "criterion": "entropy",
+            "max_depth": 24,
+            "min_samples_split": 12,
+            "min_samples_leaf": 15,
+            "max_features": "log2",
+            "bootstrap": true
+        },
+        "model_size_mb": 68.2389783859253,
+        "training_time_seconds": 10.653575300006196,
+        "prediction_time_ms": 117.80468799988739,
+        "training_accuracy_pct": 79.81686562155424,
+        "validation_accuracy_pct": 75.31999170511583,
+        "accuracy_gap_pct": 4.4968739164384175,
+        "search_time_seconds": 960.424738407135,
+        "model_path": "models/RandomForest.pkl",
+        "eligible": true,
+        "selection_cost": 1.0,
+        "status": "finalist_runner_up",
+        "finalist_rank": 3
+    },
+    "GradientBoosting": {
+        "best_params": {
+            "scaler_type": "minmax",
+            "n_estimators": 350,
+            "learning_rate": 0.07661100707771368,
+            "max_depth": 3,
+            "min_samples_split": 4,
+            "min_samples_leaf": 2,
+            "max_features": "sqrt",
+            "subsample": 0.5102922471479012
+        },
+        "model_size_mb": 0.4589376449584961,
+        "training_time_seconds": 9.772733799996786,
+        "prediction_time_ms": 14.134939999785274,
+        "training_accuracy_pct": 76.60242581140035,
+        "validation_accuracy_pct": 76.0535037266646,
+        "accuracy_gap_pct": 0.5489220847357501,
+        "search_time_seconds": 651.7351968288422,
+        "model_path": "models/GradientBoosting.pkl",
+        "eligible": true,
+        "selection_cost": 0.2966881740668751,
+        "status": "finalist_runner_up",
+        "finalist_rank": 2
+    },
+    "SVM": {
+        "best_params": {
+            "scaler_type": "minmax",
+            "kernel": "linear",
+            "C": 0.035113563139704075
+        },
+        "model_size_mb": 10.504842758178711,
+        "training_time_seconds": 100.63387730001705,
+        "prediction_time_ms": 15.197468000114895,
+        "training_accuracy_pct": 75.25768253511673,
+        "validation_accuracy_pct": 63.78062227335922,
+        "accuracy_gap_pct": 11.477060261757508,
+        "search_time_seconds": 212.7191321849823,
+        "model_path": "models/SVM.pkl",
+        "eligible": false,
+        "status": "rejected_accuracy_gap_>=5.0%"
+    },
+    "champion": {
+        "model_name": "LogisticRegression",
+        "best_cv_accuracy": 0.7515460713702499,
+        "display_name": "Logistic Regression",
+        "criteria": {
+            "model_size_mb": 0.008783340454101562,
+            "training_time_seconds": 0.5107700999942608,
+            "prediction_time_ms": 8.459344999864697,
+            "training_accuracy_pct": 75.2265209262189,
+            "validation_accuracy_pct": 75.15460713702498,
+            "accuracy_gap_pct": 0.07191378919391411
+        },
+        "explanation": "Logistic Regression selected: passed gap rule (< 5.0%); 3 finalist(s) within 1.0 pp of best validation accuracy (76.05%); lowest weighted size/train-time/predict-time cost."
+    },
+    "champion_model_path": "models/model.pkl",
+    "selection_policy": {
+        "max_accuracy_gap_pct (strictly below)": 5.0,
+        "accuracy_tolerance_pct": 1.0,
+        "weights": {
+            "model_size_mb": 0.3,
+            "training_time_seconds": 0.3,
+            "prediction_time_ms": 0.4
+        },
+        "fallback_used": false,
+        "finalist_ranking": [
+            "LogisticRegression",
+            "GradientBoosting",
+            "RandomForest"
+        ],
+        "selection_data": "training data only (CV validation); test set untouched"
+    }
+}

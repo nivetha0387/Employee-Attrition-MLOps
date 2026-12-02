@@ -1,0 +1,8 @@
+/model.pkl
+/LogisticRegression.pkl
+/KNN.pkl
+/DecisionTree.pkl
+/GaussianNB.pkl
+/RandomForest.pkl
+/GradientBoosting.pkl
+/SVM.pkl

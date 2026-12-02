@@ -1,0 +1,14 @@
+{
+    "accuracy": 0.74748322147651,
+    "precision_macro": 0.746894136290769,
+    "recall_macro": 0.7466476594344666,
+    "f1_macro": 0.7467546979470476,
+    "champion_cv_accuracy": 0.7515460713702499,
+    "champion_training_accuracy_pct": 75.2265209262189,
+    "champion_validation_accuracy_pct": 75.15460713702498,
+    "champion_accuracy_gap_pct": 0.07191378919391411,
+    "champion_model_size_mb": 0.008783340454101562,
+    "champion_training_time_seconds": 0.5107700999942608,
+    "champion_prediction_time_ms": 8.459344999864697,
+    "test_vs_validation_gap_pct": 0.4062849893739724
+}

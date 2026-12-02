@@ -1,0 +1,36 @@
+
+# Python environments
+myenv/
+myenv_old/
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Environment variables
+.env
+.env.*
+
+# MLflow tracking
+mlruns/
+mlflow.db
+
+# Logs
+logs/
+*.log
+
+# DVC cache
+.dvc/cache/
+
+# Temporary files
+*.tmp
+*.bak
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Large exported model - not needed for Streamlit deployment
+/model.pkl
