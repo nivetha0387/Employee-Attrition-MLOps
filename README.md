@@ -3,6 +3,15 @@
 An end-to-end Machine Learning and MLOps project that predicts employee attrition using multiple machine learning algorithms. The project integrates data processing, model training, multi-criteria model selection, experiment tracking, model evaluation, data drift monitoring, and Docker-based deployment.
 
 ---
+## 🚀 Live Application
+
+**Try the Employee Attrition Prediction App:**
+
+[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://employee-attrition-mlops-nivetha.streamlit.app/)
+
+[**Launch Employee Attrition MLOps Dashboard**](https://employee-attrition-mlops-nivetha.streamlit.app/)
+
+Explore employee attrition predictions, model performance, model lineage, and data drift monitoring through the interactive Streamlit dashboard.
 
 ## 1. Project Overview
 
