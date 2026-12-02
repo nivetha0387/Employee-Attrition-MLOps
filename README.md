@@ -13,6 +13,7 @@ An end-to-end Machine Learning and MLOps project that predicts employee attritio
 
 Explore employee attrition predictions, model performance, model lineage, and data drift monitoring through the interactive Streamlit dashboard.
 
+---
 ## 1. Project Overview
 
 Employee attrition is an important challenge for organizations because employee turnover can affect productivity, recruitment costs, and business performance.
