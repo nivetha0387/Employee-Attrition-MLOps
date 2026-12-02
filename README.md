@@ -2,7 +2,7 @@
 
 An end-to-end Machine Learning and MLOps project that predicts employee attrition using multiple machine learning algorithms. The project integrates data processing, model training, multi-criteria model selection, experiment tracking, model evaluation, data drift monitoring, and Docker-based deployment.
 
----
+
 ## 🚀 Live Application
 
 **Try the Employee Attrition Prediction App:**
